@@ -133,6 +133,7 @@ test('an alias (not fully decoded by the extension) needs the extra confirmation
   await loginWithExtension(ctx, page);
 
   const fillAlias = async (name: string) => {
+    await page.goto(`${SITE}/wallet/#/dashboard`);
     await page.goto(`${SITE}/wallet/#/wallet/aliases/create-alias`);
     await page.locator('input[name="name"]').fill(name);
     await page.locator('input[name="aliaseURI"]').fill(TEST_ACCOUNT_1_RS);
@@ -188,6 +189,6 @@ test('disconnecting the site in the extension logs the wallet out', async ({ ctx
   await popup.getByText('Connected sites').click();
   await popup.locator('.connected-sites li', { hasText: SITE }).getByRole('button', { name: 'Disconnect' }).click();
   await page.bringToFront();
-  await page.waitForURL(/#\/welcome/, { timeout: DEFAULT_TIMEOUT_MS });
+  await expect(page).toHaveURL(/#\/(wallet\/)?welcome\b/, { timeout: DEFAULT_TIMEOUT_MS });
   expect(await page.evaluate(() => sessionStorage.getItem('account_details'))).toBeNull();
 });
