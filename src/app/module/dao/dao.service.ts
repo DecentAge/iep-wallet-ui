@@ -165,11 +165,13 @@ export class DaoService {
 
         this.assetsService.issueAsset(assetName, description, quantity, decimals, publicKey, fee)
             .subscribe((success_) => {
-                success_.subscribe((success) => {
+                success_.subscribe(async (success) => {
                     if (!success.errorCode) {
                         const unsignedBytes = success.unsignedTransactionBytes;
-                        const signatureHex = this.cryptoService.signatureHex(unsignedBytes, secretPhraseHex);
-                        this.transactionBytes = this.cryptoService.signTransactionHex(unsignedBytes, signatureHex);
+                        this.transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+                        if (!this.transactionBytes) {
+                            return;
+                        }
                         this.aliasURI = aliasURI === '' ? success.transactionJSON.senderRS : aliasURI;
                         this.broadcastTransaction(this.transactionBytes).subscribe(result => {
                             if (!!result.success) {
@@ -180,11 +182,13 @@ export class DaoService {
                                     const daoFee = 1;
                                     this.assetsService.transferAsset(publicKey, recipientRS, asset, qty, daoFee)
                                       .subscribe((resp_) => {
-                                          resp_.subscribe((resp) => {
+                                          resp_.subscribe(async (resp) => {
                                               if (!resp.errorCode) {
                                                   const unsBytes = resp.unsignedTransactionBytes;
-                                                  const signHex = this.cryptoService.signatureHex(unsBytes, secretPhraseHex);
-                                                  const tBytes = this.cryptoService.signTransactionHex(unsBytes, signHex);
+                                                  const tBytes = await this.cryptoService.signTransactionBytes(unsBytes, secretPhraseHex);
+                                                  if (!tBytes) {
+                                                      return;
+                                                  }
                                                   this.broadcastTransaction(tBytes).subscribe((response) => {
                                                       if (!!response.success) {
                                                           this.setAlias(aliasName, route);
@@ -222,11 +226,13 @@ export class DaoService {
 
         this.aliasesService.setAlias(publicKey, daoAliasName, alias, fee)
             .subscribe((success_) => {
-                success_.subscribe((success) => {
+                success_.subscribe(async (success) => {
                     if (!success.errorCode) {
                         const unsignedBytes = success.unsignedTransactionBytes;
-                        const signatureHex = this.cryptoService.signatureHex(unsignedBytes, secretPhraseHex);
-                        this.transactionBytes = this.cryptoService.signTransactionHex(unsignedBytes, signatureHex);
+                        this.transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+                        if (!this.transactionBytes) {
+                            return;
+                        }
                         this.broadcastTransaction(this.transactionBytes).subscribe((result) => {
                             if (!!result.success) {
                                 const title: string = this.commonService.translateAlertTitle('Success');
@@ -388,11 +394,13 @@ export class DaoService {
 
         this.assetsService.transferAsset(publicKey, recipientRS, asset, quantity, fee)
             .subscribe((success_) => {
-                success_.subscribe((success) => {
+                success_.subscribe(async (success) => {
                     if (!success.errorCode) {
                         const unsignedBytes = success.unsignedTransactionBytes;
-                        const signatureHex = this.cryptoService.signatureHex(unsignedBytes, secretPhraseHex);
-                        this.transactionBytes = this.cryptoService.signTransactionHex(unsignedBytes, signatureHex);
+                        this.transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+                        if (!this.transactionBytes) {
+                            return;
+                        }
                         this.broadcastTransaction(this.transactionBytes).subscribe((response) => {
                             if (!!response.success) {
                                 const title: string = this.commonService.translateAlertTitle('Success');
@@ -469,7 +477,7 @@ export class DaoService {
             })
 
             combineLatest(aliasesToSet).subscribe(response_ => {
-                combineLatest(response_).subscribe(response => {
+                combineLatest(response_).subscribe(async response => {
                     if (response.find((res: any) => res.errorCode)) {
                         const title: string = this.commonService.translateAlertTitle('Error');
                         const errMsg: string = this.commonService.translateInfoMessage('try-later');
@@ -478,12 +486,14 @@ export class DaoService {
                         return;
                     }
                     const aliasesTransactionsToBroadcast = [];
-                    response.map((r: any) => {
+                    for (const r of response as any[]) {
                         const unsignedBytes = r.unsignedTransactionBytes;
-                        const signatureHex = this.cryptoService.signatureHex(unsignedBytes, secretPhraseHex);
-                        const transactionBytes = this.cryptoService.signTransactionHex(unsignedBytes, signatureHex);
+                        const transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+                        if (!transactionBytes) {
+                            return;
+                        }
                         aliasesTransactionsToBroadcast.push(this.broadcastTransaction(transactionBytes));
-                    });
+                    }
                     this.transferTeamTokens(teamToken, wallets, aliasesTransactionsToBroadcast, currentDao, currentTeam);
                 })
             });
@@ -525,7 +535,7 @@ export class DaoService {
                     }
                 });
                 combineLatest(transferData).subscribe(success_ => {
-                    combineLatest(success_).subscribe(transferAssetsRequests => {
+                    combineLatest(success_).subscribe(async transferAssetsRequests => {
                         if (transferAssetsRequests.find((request: any) => request.errorCode)) {
                             const title: string = this.commonService.translateAlertTitle('Error');
                             const errMsg: string = this.commonService.translateInfoMessage('try-later');
@@ -536,12 +546,14 @@ export class DaoService {
                             });
                         }
                         const transactionsToBroadcast = [];
-                        transferAssetsRequests.map((request: any) => {
+                        for (const request of transferAssetsRequests as any[]) {
                             const unsignedBytes = request.unsignedTransactionBytes;
-                            const signatureHex = this.cryptoService.signatureHex(unsignedBytes, secretPhraseHex);
-                            const transactionBytes = this.cryptoService.signTransactionHex(unsignedBytes, signatureHex);
+                            const transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+                            if (!transactionBytes) {
+                                return;
+                            }
                             transactionsToBroadcast.push(this.broadcastTransaction(transactionBytes));
-                        });
+                        }
                         combineLatest([...aliasesTransactions, ...transactionsToBroadcast]).subscribe((broadcastedResponse: any) => {
                             const successTransactionsId = [];
                             const filedTransactionsId = [];
@@ -632,17 +644,13 @@ export class DaoService {
             );
             this.accountService
                 .setAccountControl(publicKey, quorum, accounts, fee)
-                .subscribe(success => {
+                .subscribe(async success => {
                     if (!success.errorCode) {
                         const unsignedBytes = success.unsignedTransactionBytes;
-                        const signatureHex = this.cryptoService.signatureHex(
-                            unsignedBytes,
-                            secretPhraseHex
-                        );
-                        const transactionBytes = this.cryptoService.signTransactionHex(
-                            unsignedBytes,
-                            signatureHex
-                        );
+                        const transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+                        if (!transactionBytes) {
+                            return;
+                        }
 
                         this.broadcastTransaction(transactionBytes).subscribe(res => {
                             if (!!res.success) {
@@ -679,17 +687,13 @@ export class DaoService {
         this.accountService
           .removeAccountControl(publicKey, fee)
           .subscribe(success_ => {
-              success_.subscribe(success => {
+              success_.subscribe(async success => {
                   if (!success.errorCode) {
                       const unsignedBytes = success.unsignedTransactionBytes;
-                      const signatureHex = this.cryptoService.signatureHex(
-                        unsignedBytes,
-                        secretPhraseHex
-                      );
-                      const transactionBytes = this.cryptoService.signTransactionHex(
-                        unsignedBytes,
-                        signatureHex
-                      );
+                      const transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+                      if (!transactionBytes) {
+                          return;
+                      }
 
                       this.accountService
                         .broadcastTransaction(transactionBytes)
@@ -770,7 +774,7 @@ export class DaoService {
         queriesList.push(this.aliasesService.setAlias(publicKey, sharedDataLinkAliasName, sharedDataLinkAlias, fee));
 
         combineLatest(queriesList).subscribe((success_) =>
-            combineLatest(success_).subscribe((updateDaoInfoTransactionRequests) => {
+            combineLatest(success_).subscribe(async (updateDaoInfoTransactionRequests) => {
                 if (updateDaoInfoTransactionRequests.find((request: any) => request.errorCode)) {
                     const title: string = this.commonService.translateAlertTitle('Error');
                     const errMsg: string = this.commonService.translateInfoMessage('try-later');
@@ -781,12 +785,14 @@ export class DaoService {
                     });
                 }
                 const transactionsToBroadcast = [];
-                updateDaoInfoTransactionRequests.map((request: any) => {
+                for (const request of updateDaoInfoTransactionRequests as any[]) {
                     const unsignedBytes = request.unsignedTransactionBytes;
-                    const signatureHex = this.cryptoService.signatureHex(unsignedBytes, secretPhraseHex);
-                    const transactionBytes = this.cryptoService.signTransactionHex(unsignedBytes, signatureHex);
+                    const transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+                    if (!transactionBytes) {
+                        return;
+                    }
                     transactionsToBroadcast.push(this.broadcastTransaction(transactionBytes));
-                });
+                }
                 combineLatest(transactionsToBroadcast).subscribe((broadcastedResponse: any) => {
                     const successTransactionsId = [];
                     const filedTransactionsId = [];

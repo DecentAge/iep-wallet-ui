@@ -77,11 +77,13 @@ export class IssueAssetComponent implements OnInit {
 
         this.assetsService.issueAsset(name, description, quantity, decimals, publicKey, fee)
             .subscribe((success_) => {
-                success_.subscribe((success) => {
+                success_.subscribe(async (success) => {
                     if (!success.errorCode) {
                         const unsignedBytes = success.unsignedTransactionBytes;
-                        const signatureHex = this.cryptoService.signatureHex(unsignedBytes, secretPhraseHex);
-                        this.transactionBytes = this.cryptoService.signTransactionHex(unsignedBytes, signatureHex);
+                        this.transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+                        if (!this.transactionBytes) {
+                            return;
+                        }
 
                         this.validBytes = true;
                         this.tx_fee = success.transactionJSON.feeTQT / 100000000;

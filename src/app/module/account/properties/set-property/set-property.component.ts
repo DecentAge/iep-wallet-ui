@@ -138,11 +138,13 @@ export class SetPropertyComponent implements OnInit {
 
         }
         this.accountService.setAccountProperty(account, key, value, accountPublicKey, fee)
-            .subscribe((success: any) => {
+            .subscribe(async (success: any) => {
                 if (!success.errorCode) {
                     let unsignedBytes = success.unsignedTransactionBytes;
-                    let signatureHex = this.cryptoService.signatureHex(unsignedBytes, secretPhraseHex);
-                    let transactionBytes = this.cryptoService.signTransactionHex(unsignedBytes, signatureHex);
+                    let transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+                    if (!transactionBytes) {
+                        return;
+                    }
 
                     this.transactionBytes = transactionBytes;
 

@@ -241,11 +241,13 @@ export class DetailsComponent {
 
         this.accountService.setAccountInfo(this.setAccountParams.accountPublicKey, this.setAccountParams.name, this.setAccountParams.description, this.setAccountParams.fee)
             .subscribe((success_) => {
-                success_.subscribe((success) => {
+                success_.subscribe(async (success) => {
                     if (!success.errorCode) {
                         let unsignedBytes = success.unsignedTransactionBytes;
-                        let signatureHex = this.cryptoService.signatureHex(unsignedBytes, secretPhraseHex);
-                        this.transactionBytes = this.cryptoService.signTransactionHex(unsignedBytes, signatureHex);
+                        this.transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+                        if (!this.transactionBytes) {
+                            return;
+                        }
                         //$scope.transactionJSON = success.transactionJSON;
                         this.validBytes = true;
 

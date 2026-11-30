@@ -263,12 +263,13 @@ export class CreatePollComponent implements OnInit {
             }
 
             this.votingService.createPoll(pollJson).subscribe((transaction) => {
-                transaction.subscribe((success) => {
+                transaction.subscribe(async (success) => {
                     if (!success.errorCode) {
-                        const unsignedBytes = success.unsignedTransactionBytes,
-                            signatureHex = this.cryptoService.signatureHex(unsignedBytes, secretPhraseHex);
-
-                        this.transactionBytes = this.cryptoService.signTransactionHex(unsignedBytes, signatureHex);
+                        const unsignedBytes = success.unsignedTransactionBytes;
+                        this.transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+                        if (!this.transactionBytes) {
+                            return;
+                        }
 
                         this.tx_fee = success.transactionJSON.feeTQT / 100000000;
                         this.tx_amount = success.transactionJSON.amountTQT / 100000000;

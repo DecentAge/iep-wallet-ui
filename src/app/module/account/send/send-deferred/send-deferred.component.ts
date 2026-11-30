@@ -193,12 +193,14 @@ export class SendDeferredComponent implements OnInit {
         this.accountService.createPhasedTransaction(
             transactionOptions
         ).subscribe((success_) => {
-            success_.subscribe((success) => {
+            success_.subscribe(async (success) => {
                 if (!success.errorCode) {
 
                     let unsignedBytes = success.unsignedTransactionBytes;
-                    let signatureHex = this.cryptoService.signatureHex(unsignedBytes, secretPhraseHex);
-                    let transactionBytes = this.cryptoService.signTransactionHex(unsignedBytes, signatureHex);
+                    let transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+                    if (!transactionBytes) {
+                        return;
+                    }
 
                     this.transactionBytes = transactionBytes;
                     this.validBytes = true;

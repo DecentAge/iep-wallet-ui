@@ -175,17 +175,13 @@ export class CreateEscrowComponent implements OnInit {
                         )
                         .subscribe(
                             _success => {
-                                _success.subscribe(result => {
+                                _success.subscribe(async result => {
                                     if (!result.errorCode) {
                                         const unsignedBytes = result.unsignedTransactionBytes;
-                                        const signatureHex = this.cryptoService.signatureHex(
-                                            unsignedBytes,
-                                            secretPhraseHex
-                                        );
-                                        this.transactionBytes = this.cryptoService.signTransactionHex(
-                                            unsignedBytes,
-                                            signatureHex
-                                        );
+                                        this.transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+                                        if (!this.transactionBytes) {
+                                            return;
+                                        }
                                         this.validBytes = true;
 
                                         this.tx_fee = result.transactionJSON.feeTQT / 100000000;

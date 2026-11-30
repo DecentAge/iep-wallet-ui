@@ -1,4 +1,6 @@
 import { Injectable } from '@angular/core';
+import { ExtensionWalletService } from './extension-wallet.service';
+import * as alertFunctions from '../shared/data/sweet-alerts';
 import { CryptoWrapperService } from './crypto-wrapper.service';
 
 declare var PassPhraseGenerator: any;
@@ -26,7 +28,7 @@ declare var SHA256_finalize:any;
 @Injectable()
 export class CryptoService {
 
-  constructor() { }
+  constructor(private extensionWallet: ExtensionWalletService) { }
 
   generatePassPhrase = function () {
     return PassPhraseGenerator.generatePassPhrase();
@@ -323,4 +325,27 @@ export class CryptoService {
 
       return payload;
   };
+
+  /**
+   * Signed transaction bytes: with the passphrase (typed into the form or from the
+   * login), else through the IEP Wallet extension. Shows an error and returns
+   * null when the transaction is not signed; the caller then stops.
+   */
+  async signTransactionBytes(unsignedHex: string, privateHex?: string | null): Promise<string | null> {
+      try {
+          if (privateHex) {
+              return this.signTransactionHex(unsignedHex, this.signatureHex(unsignedHex, privateHex));
+          }
+          if (this.extensionWallet.isActive()) {
+              return await this.extensionWallet.signTransaction(unsignedHex);
+          }
+          throw new Error('No passphrase to sign with. Please log in again.');
+      } catch (e) {
+          const rejected = e && (e as any).code === 4001;
+          alertFunctions.InfoAlertBox(rejected ? 'Not signed' : 'Error',
+              rejected ? 'The transaction was rejected in the IEP Wallet extension.' : String((e as Error).message || e),
+              'OK', rejected ? 'info' : 'error');
+          return null;
+      }
+  }
 }

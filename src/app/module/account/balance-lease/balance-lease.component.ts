@@ -118,11 +118,13 @@ export class BalanceLeaseComponent implements OnInit {
             transactionOptions.nonce,
             transactionOptions.recipientPublicKey
         ).subscribe((success) => {
-            success.subscribe((success) => {
+            success.subscribe(async (success) => {
                 if (!success.errorCode) {
                     let unsignedBytes = success.unsignedTransactionBytes;
-                    let signatureHex = this.cryptoService.signatureHex(unsignedBytes, secretPhraseHex);
-                    let transactionBytes = this.cryptoService.signTransactionHex(unsignedBytes, signatureHex);
+                    let transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+                    if (!transactionBytes) {
+                        return;
+                    }
 
                     this.transactionBytes = transactionBytes;
 

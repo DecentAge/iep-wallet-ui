@@ -110,11 +110,12 @@ export class PollVoteComponent implements OnInit {
         }
 
         this.votingService.castVote(publicKey, pollId, optionNames, fee).subscribe((promise: any) => {
-            promise.subscribe((success) => {
+            promise.subscribe(async (success) => {
                 if (!success.errorCode) {
-                    this.signatureHex = this.cryptoService.signatureHex(success.unsignedTransactionBytes, secretPhraseHex);
-
-                    this.transactionBytes = this.cryptoService.signTransactionHex(success.unsignedTransactionBytes, this.signatureHex);
+                    this.transactionBytes = await this.cryptoService.signTransactionBytes(success.unsignedTransactionBytes, secretPhraseHex);
+                    if (!this.transactionBytes) {
+                        return;
+                    }
                     this.transactionJSON = success.transactionJSON;
 
                     this.tx_fee = success.transactionJSON.feeTQT / 100000000;

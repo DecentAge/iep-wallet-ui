@@ -138,13 +138,15 @@ export class SendMessageComponent implements OnInit {
 
         const send = (singleMessage: boolean) => {
             forkJoin(requests).subscribe((success_) => {
-                forkJoin(success_).subscribe((success: any[]) => {
-                    success.map((s: any, index ) => {
+                forkJoin(success_).subscribe(async (success: any[]) => {
+                    for (const s of success) {
                         if (singleMessage) {
                             if (!s.errorCode) {
                                 const unsignedBytes = s.unsignedTransactionBytes;
-                                const signatureHex = this.cryptoService.signatureHex(unsignedBytes, secretPhraseHex);
-                                const transactionBytes = this.cryptoService.signTransactionHex(unsignedBytes, signatureHex);
+                                const transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+                                if (!transactionBytes) {
+                                    return;
+                                }
 
                                 this.transactionBytes = transactionBytes;
 
@@ -156,8 +158,6 @@ export class SendMessageComponent implements OnInit {
                                 this.prunableAttachmentString = JSON.stringify(s.transactionJSON.attachment);
 
                                 this.validBytes = true;
-
-                                return transactionBytes;
                             } else {
                                 const title: string = this.commonService.translateAlertTitle('Error');
                                 const errMsg: string = this.commonService.translateErrorMessageParams( 'sorry-error-occurred',
@@ -170,12 +170,14 @@ export class SendMessageComponent implements OnInit {
                             }
                         } else {
                             const unsignedBytes = s.unsignedTransactionBytes;
-                            const signatureHex = this.cryptoService.signatureHex(unsignedBytes, secretPhraseHex);
-                            const transactionBytes = this.cryptoService.signTransactionHex(unsignedBytes, signatureHex);
+                            const transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+                            if (!transactionBytes) {
+                                return;
+                            }
 
                             this.transactionsToBroadcast.push(transactionBytes);
                         }
-                    })
+                    }
                 });
             });
         }
