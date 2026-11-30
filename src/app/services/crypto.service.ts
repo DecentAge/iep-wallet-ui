@@ -111,6 +111,13 @@ export class CryptoService {
 
   encryptMessage(msgStrg, senderSecretHex, receiverPublicKey) {
 
+    if (!senderSecretHex) {
+        alertFunctions.InfoAlertBox('Error',
+            'Messages are sent encrypted, which needs your passphrase. With the IEP Wallet extension, send without a message or sign in with your passphrase.',
+            'OK', 'error');
+        return null;
+    }
+
     var secret = converters.hexStringToString(senderSecretHex);
 
     var senderPrivateKeyBytes = converters.hexStringToByteArray(this.getPrivateKey(secret));
@@ -143,6 +150,10 @@ export class CryptoService {
   }
 
   decryptMessage(msgHex, nonceHex, recieverSecretHex, senderPublicKey) {
+
+      if (!recieverSecretHex) {
+          return 'Encrypted message: sign in with your passphrase to read it.';
+      }
 
       var secret = converters.hexStringToString(recieverSecretHex);
       var recieverPrivateKeyBytes = converters.hexStringToByteArray(this.getPrivateKey(secret));
@@ -264,7 +275,7 @@ export class CryptoService {
   };
 
   secretPhraseFromPrivateKey(privateKey) {
-      return converters.hexStringToString(privateKey);
+      return privateKey ? converters.hexStringToString(privateKey) : '';
   };
 
   // _hash(){

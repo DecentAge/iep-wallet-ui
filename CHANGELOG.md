@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+### Added
+- Sign in with the IEP Wallet browser extension: no passphrase in the web wallet, every transaction is confirmed and signed in the extension. Encrypted messages still need a passphrase sign-in.
 
 ## [0.4.5] - 2026-11-22
 ### Changed

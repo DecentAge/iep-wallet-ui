@@ -12,6 +12,7 @@ import {OptionService} from 'app/services/option.service';
 import {LocalhostService} from 'app/services/localhost.service';
 import * as alertFunction from '../../shared/data/sweet-alerts';
 import {BroadcastService} from 'app/services/broadcast.service';
+import {LoginService} from 'app/services/login.service';
 
 const fireRefreshEventOnWindow = function () {
     const evt = document.createEvent('HTMLEvents');
@@ -38,10 +39,12 @@ export class FullLayoutComponent implements OnInit {
         private commonService: CommonService,
         private optionService: OptionService,
         private localhostService: LocalhostService,
-        private broadcastService: BroadcastService
+        private broadcastService: BroadcastService,
+        private loginService: LoginService
     ) { }
 
     ngOnInit() {
+        this.loginService.watchExtension();
         // sidebar toggle event listner
         // this.elementRef.nativeElement.querySelector('#sidebarToggle')
         //     .addEventListener('click', this.onClick.bind(this));

@@ -2,6 +2,7 @@ import { Router } from '@angular/router';
 import { Injectable } from '@angular/core';
 import { SessionStorageService } from '../../services/session-storage.service';
 import { AppConstants } from '../../config/constants';
+import { SESSION_SIGNER_KEY } from '../../services/extension-wallet.service';
 
 @Injectable()
 export class AuthService {
@@ -12,7 +13,8 @@ export class AuthService {
   logout() {   
     this.sessionStorage.deleteFromSession(AppConstants.loginConfig.SESSION_ACCOUNT_DETAILS_KEY);
     this.sessionStorage.deleteFromSession(AppConstants.loginConfig.SESSION_ACCOUNT_PRIVATE_KEY);
-  
+    this.sessionStorage.deleteFromSession(SESSION_SIGNER_KEY);
+
     this.router.navigate(['/welcome']);
   }
 

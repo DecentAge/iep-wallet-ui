@@ -228,6 +228,9 @@ export class BalanceLeaseComponent implements OnInit {
                         recipientPublicKey = pubkey;
                     }
                     encrypted = this.cryptoService.encryptMessage(message, secretPhraseHex, recipientPublicKey);
+                    if (!encrypted) {
+                        return;
+                    }
                     this.encrypted = JSON.stringify(encrypted);
                 } else {
                     this.encrypted = encrypted;
