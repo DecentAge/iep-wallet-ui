@@ -27,6 +27,13 @@
                                 <button type="submit" [disabled]="f.invalid" class="btn btn-primary btn-block enter-btn mt-2 mt-md-4 btn-gradient col-md-8" (click)="loginToAccount()">
                                     {{ 'login.login_btn' | translate}}
                                 </button>
+                                <div *ngIf="extensionAvailable" class="extension-login mt-3">
+                                    <p class="text-center mb-2">{{ 'login.or' | translate}}</p>
+                                    <button type="button" class="btn btn-outline-primary btn-block col-md-8 extension-login-btn" [disabled]="connecting" (click)="loginWithExtension()">
+                                        {{ 'login.extension_btn' | translate}}
+                                    </button>
+                                    <p class="note text-center mt-2">{{ 'login.extension_note' | translate}}</p>
+                                </div>
                                 <p class="note text-center mt-2 mb-2 mt-md-4 mb-md-4" [innerHTML]="'login.note' | translate"></p>
                                 <p class="sign-up text-center mb-0">{{ 'welcome.no_account' | translate}}?<a href="javascript:void(0)" (click)="signUp()"> {{ 'welcome.redirect_signup_btn' | translate}}</a></p>
                             </form>

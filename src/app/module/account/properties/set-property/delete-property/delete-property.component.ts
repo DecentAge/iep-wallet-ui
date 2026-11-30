@@ -82,12 +82,14 @@ export class DeletePropertyComponent implements OnInit {
             secretPhraseHex = this.sessionStorageService.getFromSession(AppConstants.loginConfig.SESSION_ACCOUNT_PRIVATE_KEY);
         }
         this.accountService.deleteAccountProperty(account, property, setter, accountPublicKey, fee)
-            .subscribe((success: any) => {
+            .subscribe(async (success: any) => {
 
                 if (!success.errorCode) {
                     let unsignedBytes = success.unsignedTransactionBytes;
-                    let signatureHex = this.cryptoService.signatureHex(unsignedBytes, secretPhraseHex);
-                    this.transactionBytes = this.cryptoService.signTransactionHex(unsignedBytes, signatureHex);
+                    this.transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+                    if (!this.transactionBytes) {
+                        return;
+                    }
                     this.validBytes = true;
 
                     this.tx_fee = success.transactionJSON.feeTQT / 100000000;

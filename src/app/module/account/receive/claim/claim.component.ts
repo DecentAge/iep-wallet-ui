@@ -35,12 +35,14 @@ export class ClaimComponent implements OnInit {
         let secretPhraseHex = this.sessionStorageService.getFromSession(AppConstants.loginConfig.SESSION_ACCOUNT_PRIVATE_KEY);
 
         this.accountService.approveTransactions(accountPublicKey, fullHash, fee, secretText)
-            .subscribe((success) => {
+            .subscribe(async (success) => {
 
                 if (!success.errorCode) {
                     let unsignedBytes = success.unsignedTransactionBytes;
-                    let signatureHex = this.cryptoService.signatureHex(unsignedBytes, secretPhraseHex);
-                    this.transactionBytes = this.cryptoService.signTransactionHex(unsignedBytes, signatureHex);
+                    this.transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+                    if (!this.transactionBytes) {
+                        return;
+                    }
                     this.transactionJSON = success.transactionJSON;
                     this.validBytes = true;
 

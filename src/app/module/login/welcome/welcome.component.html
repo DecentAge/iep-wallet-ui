@@ -53,6 +53,14 @@
                                     {{ "welcome.redirect_login_btn" | translate }}
                                 </button>
                             </form>
+                            <div *ngIf="extensionAvailable" class="extension-login mt-3">
+                                <p class="text-center mb-2">{{ "login.or" | translate }}</p>
+                                <button type="button" class="btn btn-outline-primary btn-block col-md-8 extension-login-btn" [disabled]="connecting"
+                                    (click)="loginWithExtension()">
+                                    {{ "login.extension_btn" | translate }}
+                                </button>
+                                <p class="note text-center mt-2">{{ "login.extension_note" | translate }}</p>
+                            </div>
                             <p class="note text-center mt-4 mb-4" [innerHTML]="'welcome.welcome-note' | translate"></p>
                             <p class="sign-up text-center mb-0">
                                 {{ "welcome.no_account" | translate }}?<a href="javascript:void(0)" (click)="signUp()">

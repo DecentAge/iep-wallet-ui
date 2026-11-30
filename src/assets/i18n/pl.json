@@ -36,7 +36,10 @@
         "login_btn": "Zaloguj się",
         "passphrase_placeholder": "Minimum 35 znaków lub 15 słów",
         "error_passphrase_required": "Sekretna fraza jest wymagana",
-        "note": "<span> Uwaga: </ span> Każda transakcja zostanie podpisana lokalnie i przesłana do losowego węzła bez ujawnienia hasła do portfela lub kluczy prywatnych."
+        "note": "<span> Uwaga: </ span> Każda transakcja zostanie podpisana lokalnie i przesłana do losowego węzła bez ujawnienia hasła do portfela lub kluczy prywatnych.",
+        "or": "lub",
+        "extension_btn": "Zaloguj się rozszerzeniem IEP Wallet",
+        "extension_note": "Klucze pozostają w rozszerzeniu przeglądarki; każdą transakcję potwierdzasz tam."
     },
     "dashboard": {
         "title": "Pulpit",
