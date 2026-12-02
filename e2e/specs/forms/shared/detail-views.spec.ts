@@ -465,7 +465,9 @@ test(
   'detail-views: the chain-viewer peers table lists the crawled peers and opens node-details for the clicked one',
   async ({ page, request, baseURL }) => {
     const peerApi = `${apiOriginFromBaseURL(baseURL)}/peerexplorer-backend/api/nodes`;
-    const crawled = await (await request.get(peerApi, { params: { page: 1, results: 10 } })).json();
+    const res = await request.get(peerApi, { params: { page: 1, results: 10 } });
+    expect(res.ok(), `the peerexplorer backend is not reachable at ${peerApi} (HTTP ${res.status()}) — is the peerexplorer-backend container running?`).toBe(true);
+    const crawled = await res.json();
     expect(Array.isArray(crawled) && crawled.length, 'the peerexplorer backend reports no peers').toBeTruthy();
 
     await page.goto('#/wallet/tools/chain-viewer/peers');
