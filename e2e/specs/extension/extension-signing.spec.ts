@@ -58,6 +58,13 @@ async function setupExtension(ctx: BrowserContext, extensionId: string): Promise
   }
   await p.getByRole('button', { name: 'Create wallet' }).click();
   await p.locator('[data-address]').waitFor();
+  await p.getByRole('button', { name: 'Advanced' }).click();
+  await p.getByText('Networks & nodes').click();
+  const devnet = p.locator('[data-network="devnet"]');
+  await devnet.getByPlaceholder('e.g. localhost:9875').fill('localhost:9875');
+  await devnet.getByRole('button', { name: 'Use this node' }).click();
+  await expect(devnet.locator('.node-current')).toHaveText('http://localhost:9875/api');
+  await p.getByRole('button', { name: 'Back', exact: true }).click();
   await p.locator('select').first().selectOption('devnet');
   await p.getByRole('button', { name: 'Advanced' }).click();
   await p.getByText('Import an existing passphrase').click();
