@@ -81,6 +81,13 @@ export default defineConfig({
       dependencies: ['sanity'],
       use: { ...devices['Desktop Chrome'] },
     },
+    // Sign-in and signing through the IEP Wallet browser extension; needs
+    // EXTENSION_PATH (built iep-browser-wallet dist/), skipped otherwise.
+    {
+      name: 'extension',
+      testMatch: /specs\/extension\/.*\.spec\.ts$/,
+      dependencies: ['sanity'],
+    },
     // Visual regression — the migration safety net. Goldens captured against
     // the current Angular 6 build, re-run after the Angular 20 migration to
     // surface visual drift. Fails any test where a screenshot differs by

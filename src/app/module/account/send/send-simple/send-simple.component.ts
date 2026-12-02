@@ -128,11 +128,13 @@ export class SendSimpleComponent implements OnInit {
             transactionOptions.nonce,
             transactionOptions.recipientPublicKey
         ).subscribe((success_) => {
-            success_.subscribe((success) => {
+            success_.subscribe(async (success) => {
                 if (!success.errorCode) {
                     let unsignedBytes = success.unsignedTransactionBytes;
-                    let signatureHex = this.cryptoService.signatureHex(unsignedBytes, secretPhraseHex);
-                    let transactionBytes = this.cryptoService.signTransactionHex(unsignedBytes, signatureHex);
+                    let transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+                    if (!transactionBytes) {
+                        return;
+                    }
 
                     this.transactionBytes = transactionBytes;
                     this.validBytes = true;
@@ -240,6 +242,9 @@ export class SendSimpleComponent implements OnInit {
                         recipientPublicKey = pubkey;
                     }
                     encrypted = this.cryptoService.encryptMessage(message, secretPhraseHex, recipientPublicKey);
+                    if (!encrypted) {
+                        return;
+                    }
                     this.encrypted = JSON.stringify(encrypted);
                 } else {
                     this.encrypted = encrypted;

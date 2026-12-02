@@ -49,12 +49,14 @@ export class ControlApproveComponent implements OnInit {
             secretPhraseHex = this.sessionStorageService.getFromSession(AppConstants.loginConfig.SESSION_ACCOUNT_PRIVATE_KEY);
         }
 
-        this.accountService.approveTransactions(accountPublicKey, fullhash, fee).subscribe((success: any) => {
+        this.accountService.approveTransactions(accountPublicKey, fullhash, fee).subscribe(async (success: any) => {
 
             if (!success.errorCode) {
                 let unsignedBytes = success.unsignedTransactionBytes;
-                let signatureHex = this.cryptoService.signatureHex(unsignedBytes, secretPhraseHex);
-                this.transactionBytes = this.cryptoService.signTransactionHex(unsignedBytes, signatureHex);
+                this.transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+                if (!this.transactionBytes) {
+                    return;
+                }
                 this.transactionJSON = success.transactionJSON;
                 this.validBytes = true;
 

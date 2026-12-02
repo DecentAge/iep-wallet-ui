@@ -21,6 +21,13 @@ for var in BASE_URL RUN_VISUAL TEST_ACCOUNT_1_PASSPHRASE TEST_ACCOUNT_2_PASSPHRA
 	[ -n "${!var:-}" ] && env_args+=(--env "${var}=${!var}")
 done
 
+# The extension specs need the built iep-browser-wallet next to this repo.
+EXT_DIR="${EXTENSION_DIST:-${E2E_DIR}/../../iep-browser-wallet/dist}"
+ext_args=()
+if [ -f "${EXT_DIR}/manifest.json" ]; then
+	ext_args=(--volume "$(cd "${EXT_DIR}" && pwd -P):/extension:ro" --env EXTENSION_PATH=/extension)
+fi
+
 exec docker run --rm \
 	--network host \
 	--add-host node-1:127.0.0.1 \
@@ -29,6 +36,7 @@ exec docker run --rm \
 	--user "$(id -u):$(id -g)" \
 	--env HOME=/tmp \
 	"${env_args[@]}" \
+	"${ext_args[@]}" \
 	--volume "${E2E_DIR}:/e2e" \
 	--workdir /e2e \
 	"$IMAGE" \

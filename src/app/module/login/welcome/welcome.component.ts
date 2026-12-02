@@ -5,6 +5,8 @@ import { AppConstants } from "../../../config/constants";
 import { SessionStorageService } from "../../../services/session-storage.service";
 import { LoginService } from "../../../services/login.service";
 import { SwappService } from "../../../services/swapp.service";
+import { ExtensionWalletService } from "../../../services/extension-wallet.service";
+import * as alertFunctions from "../../../shared/data/sweet-alerts";
 
 @Component({
     selector: "app-welcome",
@@ -19,6 +21,8 @@ export class WelcomeComponent implements OnInit {
   selectedLanguage: string;
 
   timeout = false;
+  extensionAvailable = false;
+  connecting = false;
 
   constructor(
     public router: Router,
@@ -26,6 +30,7 @@ export class WelcomeComponent implements OnInit {
     public sessionStorageService: SessionStorageService,
     public loginService: LoginService,
     public swappService: SwappService,
+    private extensionWallet: ExtensionWalletService,
   ) {
     this.languages = [
       { name: "English", code: "en" },
@@ -44,6 +49,21 @@ export class WelcomeComponent implements OnInit {
     if (to) {
       this.timeout = to;
       sessionStorage.removeItem('session_timeout');
+    }
+    this.extensionWallet.available().then((ok) => this.extensionAvailable = ok);
+  }
+
+  async loginWithExtension() {
+    this.connecting = true;
+    try {
+      await this.loginService.loginWithExtension();
+      this.swappService.loadSWApps();
+      this.router.navigateByUrl("/dashboard");
+      this.loginService.initSessionTimeout();
+    } catch (e) {
+      alertFunctions.InfoAlertBox("Error", String((e as Error).message || e), "OK", "error");
+    } finally {
+      this.connecting = false;
     }
   }
 

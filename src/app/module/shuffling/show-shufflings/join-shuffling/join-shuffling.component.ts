@@ -80,12 +80,13 @@ export class JoinShufflingComponent implements OnInit {
         if (this.isLocalhostOrTestnet) {
             this.shufflingService.registerShuffle(publicKey, fee, shufflingFullHash)
                 .subscribe((success_) => {
-                    success_.subscribe((success) => {
+                    success_.subscribe(async (success) => {
                         if (!success.errorCode) {
                             var unsignedBytes = success.unsignedTransactionBytes;
-                            var signatureHex = this.cryptoService.signatureHex(unsignedBytes, secretPhraseHex);
-
-                            this.transactionBytes = this.cryptoService.signTransactionHex(unsignedBytes, signatureHex);
+                            this.transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+                            if (!this.transactionBytes) {
+                                return;
+                            }
                             this.tx_fee = success.transactionJSON.feeTQT / 100000000;
                             this.tx_amount = success.transactionJSON.amountTQT / 100000000;
                             this.tx_total = this.tx_fee + this.tx_amount;

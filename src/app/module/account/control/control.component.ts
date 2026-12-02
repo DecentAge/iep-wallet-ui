@@ -218,17 +218,13 @@ export class ControlComponent implements OnInit {
     }
     this.accountService
       .setAccountControl(publicKey, quorum, accounts, fee)
-      .subscribe(success => {
+      .subscribe(async success => {
         if (!success.errorCode) {
           var unsignedBytes = success.unsignedTransactionBytes;
-          var signatureHex = this.cryptoService.signatureHex(
-            unsignedBytes,
-            secretPhraseHex
-          );
-          this.transactionBytes = this.cryptoService.signTransactionHex(
-            unsignedBytes,
-            signatureHex
-          );
+          this.transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+          if (!this.transactionBytes) {
+              return;
+          }
           this.validBytes = true;
 
           this.tx_fee = success.transactionJSON.feeTQT / 100000000;
@@ -267,17 +263,13 @@ export class ControlComponent implements OnInit {
     this.accountService
       .removeAccountControl(publicKey, fee)
       .subscribe(success_ => {
-        success_.subscribe(success => {
+        success_.subscribe(async success => {
           if (!success.errorCode) {
             var unsignedBytes = success.unsignedTransactionBytes;
-            var signatureHex = this.cryptoService.signatureHex(
-              unsignedBytes,
-              secretPhraseHex
-            );
-            this.transactionBytes = this.cryptoService.signTransactionHex(
-              unsignedBytes,
-              signatureHex
-            );
+            this.transactionBytes = await this.cryptoService.signTransactionBytes(unsignedBytes, secretPhraseHex);
+            if (!this.transactionBytes) {
+                return;
+            }
 
             this.validBytes = true;
             this.tx_fee = success.transactionJSON.feeTQT / 100000000;

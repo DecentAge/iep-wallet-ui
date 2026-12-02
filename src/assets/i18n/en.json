@@ -50,7 +50,10 @@
         "login_btn": "Sign In",
         "passphrase_placeholder": "Minimum 35 characters or 15 words",
         "error_passphrase_required": "Passphrase is required.",
-        "note": "<span>Note:</span> Every transaction will get signed locally and transmitted to a random node without revealing your wallet passphrase or private keys."
+        "note": "<span>Note:</span> Every transaction will get signed locally and transmitted to a random node without revealing your wallet passphrase or private keys.",
+        "or": "or",
+        "extension_btn": "Sign in with the IEP Wallet extension",
+        "extension_note": "Your keys stay in the browser extension; every transaction is confirmed there."
     },
     "dashboard": {
         "title": "Dashboard",
@@ -1584,7 +1587,7 @@
                 "wallet-alias-is-required": "Wallet Alias is required",
                 "wallet-alias-is-invalid": "Wallet Alias must contain only digits and latin letters (\"X\" is not supported)",
                 "wallet-address-required": "Wallet Address is required",
-                "initial-allocation-is-required":  "Initial Allocation is required"
+                "initial-allocation-is-required": "Initial Allocation is required"
             },
             "popovers": {
                 "founder-wallet-alias": "The wallet alias of the founder you like to add as a team member",
