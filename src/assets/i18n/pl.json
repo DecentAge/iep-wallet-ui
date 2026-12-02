@@ -1,7 +1,7 @@
 {
     "welcome": {
         "title": "Witaj w Infinity Economics",
-        "redirect_login_btn": "Moje konto",
+        "redirect_login_btn": "Zaloguj frazą",
         "redirect_signup_btn": "Rejestracja",
         "no_account": "Nie masz konta",
         "language-label": "Language",
@@ -33,13 +33,13 @@
     },
     "login": {
         "title": "Wprowadź swoją sekretną frazę",
-        "login_btn": "Zaloguj się",
+        "login_btn": "Zaloguj frazą",
         "passphrase_placeholder": "Minimum 35 znaków lub 15 słów",
         "error_passphrase_required": "Sekretna fraza jest wymagana",
         "note": "<span> Uwaga: </ span> Każda transakcja zostanie podpisana lokalnie i przesłana do losowego węzła bez ujawnienia hasła do portfela lub kluczy prywatnych.",
         "or": "lub",
-        "extension_btn": "Zaloguj się rozszerzeniem IEP Wallet",
-        "extension_note": "Klucze pozostają w rozszerzeniu przeglądarki; każdą transakcję potwierdzasz tam."
+        "extension_btn": "Zaloguj rozszerzeniem",
+        "extension_note": "Z rozszerzeniem IEP Browser Wallet Twoje klucze zostają w przeglądarce; każdy krok potwierdzasz tam."
     },
     "dashboard": {
         "title": "Pulpit",

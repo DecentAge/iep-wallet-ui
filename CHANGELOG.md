@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Changed
+- Login and welcome pages: "Login with passphrase" and "Login with extension" are two buttons of the same size; the extension button carries the IEP Browser Wallet icon and a readable note below it.
+
 ## [0.4.6] - 2026-12-02
 ### Added
 - Sign in with the IEP Wallet browser extension: no passphrase in the web wallet, every transaction is confirmed and signed in the extension. Encrypted messages still need a passphrase sign-in.
