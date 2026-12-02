@@ -199,3 +199,26 @@ test('disconnecting the site in the extension logs the wallet out', async ({ ctx
   await expect(page).toHaveURL(/#\/(wallet\/)?welcome\b/, { timeout: DEFAULT_TIMEOUT_MS });
   expect(await page.evaluate(() => sessionStorage.getItem('account_details'))).toBeNull();
 });
+
+test('generate signature through the extension: an ieedge login challenge, confirmed explicitly, gives a token the node accepts', async ({ ctx, extensionId }) => {
+  await setupExtension(ctx, extensionId);
+  const page = await ctx.newPage();
+  await loginWithExtension(ctx, page);
+  await page.goto(`${SITE}/wallet/#/wallet/tool/generate-signature`);
+  const input = page.locator('app-generate-signature input[name="input"]');
+  const output = page.locator('app-generate-signature textarea[name="output"]');
+  const message = `ieLogin/1 ieedge.org ieKonzept Anmelden N=E2E-${Date.now().toString(36)} bis=${Math.floor(Date.now() / 1000) + 300}`;
+  await input.fill(message);
+  const button = page.locator('app-generate-signature span.btn-gradient');
+  await expect(button).toContainText('IEP Wallet extension');
+  const approval = await approvalFor(ctx, () => button.click());
+  await expect(approval.locator('.login-domain')).toHaveText('ieedge.org');
+  await expect(approval.locator('.login-foreign')).toContainText('asks you to sign a login for ieedge.org');
+  const sign = approval.getByRole('button', { name: 'Sign', exact: true });
+  await expect(sign).toBeDisabled();
+  await approval.getByLabel(/I am logging in on ieedge.org myself/).check();
+  await sign.click();
+  await expect(output).toHaveValue(/^[0-9a-v]{160}$/, { timeout: DEFAULT_TIMEOUT_MS });
+  const r = await page.request.post(`${UPSTREAM}/api`, { form: { requestType: 'decodeToken', token: await output.inputValue(), website: message } });
+  expect(await r.json()).toMatchObject({ valid: true, accountRS: TEST_ACCOUNT_1_RS });
+});

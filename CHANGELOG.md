@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- Generate Signature works when signed in through the IEP Wallet extension: the token is signed in the extension after the user approves it there.
+
 ## [0.4.6] - 2026-12-02
 ### Added
 - Sign in with the IEP Wallet browser extension: no passphrase in the web wallet, every transaction is confirmed and signed in the extension. Encrypted messages still need a passphrase sign-in.
