@@ -37,7 +37,7 @@ export class GenerateSignatureComponent implements OnInit {
       } catch (e) {
         const rejected = e && (e as any).code === 4001;
         alertFunctions.InfoAlertBox(rejected ? 'Not signed' : 'Error',
-            rejected ? 'The signature was rejected in the IEP Wallet extension.' : String((e as Error).message || e),
+            rejected ? 'The signature was rejected in the IEP Browser Wallet.' : String((e as Error).message || e),
             'OK', rejected ? 'info' : 'error');
       }
       return;

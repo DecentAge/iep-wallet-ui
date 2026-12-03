@@ -59,7 +59,7 @@ export class LoginService {
     return privateKey;
   };
 
-  /** Login through the IEP Wallet extension: public data only, the extension signs. */
+  /** Login through the IEP Browser Wallet: public data only, the extension signs. */
   async loginWithExtension(): Promise<void> {
     const acc = await this.extensionWallet.connect();
     this.sessionStorageService.deleteFromSession(AppConstants.loginConfig.SESSION_ACCOUNT_PRIVATE_KEY);

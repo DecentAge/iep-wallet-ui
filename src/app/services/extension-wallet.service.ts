@@ -2,7 +2,7 @@ import { Injectable, NgZone } from '@angular/core';
 import { AppConstants } from '../config/constants';
 import { SessionStorageService } from './session-storage.service';
 
-// IEP Wallet browser extension (window.iep): login without a passphrase, the
+// IEP Browser Wallet extension (window.iep): login without a passphrase, the
 // extension signs after the user confirms in its own window.
 export interface ExtensionAccount {
   account: string;
@@ -47,7 +47,7 @@ export class ExtensionWalletService {
   private call<T>(method: string, params?: unknown): Promise<T> {
     const p = this.provider;
     if (!p) {
-      return Promise.reject(new Error('The IEP Wallet extension is not available in this browser.'));
+      return Promise.reject(new Error('The IEP Browser Wallet is not available in this browser.'));
     }
     return new Promise<T>((resolve, reject) =>
       p.request({ method, params }).then(
@@ -62,11 +62,11 @@ export class ExtensionWalletService {
     const { network } = await this.call<{ network: string }>('iep_network');
     const own = (AppConstants.DEFAULT_OPTIONS.NETWORK_ENVIRONMENT || '').toLowerCase();
     if (own && network !== own) {
-      throw new Error(`The IEP Wallet extension is set to ${network}, this wallet runs on ${own}. Switch the network in the extension.`);
+      throw new Error(`The IEP Browser Wallet is set to ${network}, this wallet runs on ${own}. Switch the network in the extension.`);
     }
     const accounts = await this.call<ExtensionAccount[]>('iep_requestAccounts');
     if (!accounts.length) {
-      throw new Error('No account was shared by the IEP Wallet extension.');
+      throw new Error('No account was shared by the IEP Browser Wallet.');
     }
     return accounts[0];
   }

@@ -113,7 +113,7 @@ export class CryptoService {
 
     if (!senderSecretHex) {
         alertFunctions.InfoAlertBox('Error',
-            'Messages are sent encrypted, which needs your passphrase. With the IEP Wallet extension, send without a message or sign in with your passphrase.',
+            'Messages are sent encrypted, which needs your passphrase. With the IEP Browser Wallet, send without a message or sign in with your passphrase.',
             'OK', 'error');
         return null;
     }
@@ -339,7 +339,7 @@ export class CryptoService {
 
   /**
    * Signed transaction bytes: with the passphrase (typed into the form or from the
-   * login), else through the IEP Wallet extension. Shows an error and returns
+   * login), else through the IEP Browser Wallet. Shows an error and returns
    * null when the transaction is not signed; the caller then stops.
    */
   async signTransactionBytes(unsignedHex: string, privateHex?: string | null): Promise<string | null> {
@@ -354,7 +354,7 @@ export class CryptoService {
       } catch (e) {
           const rejected = e && (e as any).code === 4001;
           alertFunctions.InfoAlertBox(rejected ? 'Not signed' : 'Error',
-              rejected ? 'The transaction was rejected in the IEP Wallet extension.' : String((e as Error).message || e),
+              rejected ? 'The transaction was rejected in the IEP Browser Wallet.' : String((e as Error).message || e),
               'OK', rejected ? 'info' : 'error');
           return null;
       }
