@@ -81,7 +81,7 @@ export default defineConfig({
       dependencies: ['sanity'],
       use: { ...devices['Desktop Chrome'] },
     },
-    // Sign-in and signing through the IEP Wallet browser extension; needs
+    // Sign-in and signing through the IEP Browser Wallet extension; needs
     // EXTENSION_PATH (built iep-browser-wallet dist/), skipped otherwise.
     {
       name: 'extension',

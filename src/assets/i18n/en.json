@@ -52,7 +52,7 @@
         "error_passphrase_required": "Passphrase is required.",
         "note": "<span>Note:</span> Every transaction will get signed locally and transmitted to a random node without revealing your wallet passphrase or private keys.",
         "or": "or",
-        "extension_btn": "Sign in with the IEP Wallet extension",
+        "extension_btn": "Sign in with the IEP Browser Wallet",
         "extension_note": "Your keys stay in the browser extension; every transaction is confirmed there."
     },
     "dashboard": {
@@ -1723,6 +1723,7 @@
             "additional-services-desc": "Set or delete account info is 1<small> XIN </small> including 32 chars, with 2 <small> XIN </small> additional fee for each 32 chars. Balance leasing is 1 <small> XIN </small>. Account control is 1 <small> XIN </small>. Special transactions like deferred or secret transactions are 2 <small> XIN </small>."
         },
         "generate-signature": {
+            "generate-in-extension-btn": "Sign in the IEP Browser Wallet",
             "signature-input-popover": "The text you like to sign with your key. Can be any text (UTF8). This tool can be used to verify account holder on a specific account and also a building block for additional authentication models.",
             "signature-input-placeholder": "Type in the text you like to generate a token for.",
             "generate-btn": "Generate",
