@@ -1,7 +1,7 @@
 {
   "welcome": {
     "title": "Welcome to Infinity Economics",
-    "redirect_login_btn": "My Account",
+    "redirect_login_btn": "Mit Passphrase anmelden",
     "redirect_signup_btn": "Sign Up",
     "no_account": "Don't have an Account",
     "error_passphrase_invalid": "Passphrase is invalid. It must be at least 35 characters or 15 words long"
@@ -29,13 +29,13 @@
   },
   "login": {
     "title": "Please enter your Passphrase",
-    "login_btn": "Sign In",
+    "login_btn": "Mit Passphrase anmelden",
     "passphrase_placeholder": "Minimum 35 characters or 15 words",
     "error_passphrase_required": "Passphrase is required.",
     "note": "<span>Note:</span> Every transaction will get signed locally and transmitted to a random node without revealing your wallet passphrase or private keys.",
     "or": "oder",
-    "extension_btn": "Mit der IEP Browser Wallet anmelden",
-    "extension_note": "Ihre Schlüssel bleiben in der Browser-Erweiterung; jede Transaktion wird dort bestätigt."
+    "extension_btn": "Mit Erweiterung anmelden",
+    "extension_note": "Mit der Erweiterung IEP Browser Wallet bleiben Ihre Schlüssel im Browser; jeden Schritt bestätigen Sie dort."
   },
   "dashboard": {
     "title": "Dashboard",

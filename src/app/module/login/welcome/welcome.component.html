@@ -55,11 +55,11 @@
                             </form>
                             <div *ngIf="extensionAvailable" class="extension-login mt-3">
                                 <p class="text-center mb-2">{{ "login.or" | translate }}</p>
-                                <button type="button" class="btn btn-outline-primary btn-block col-md-8 extension-login-btn" [disabled]="connecting"
-                                    (click)="loginWithExtension()">
-                                    {{ "login.extension_btn" | translate }}
+                                <button type="button" class="btn btn-block col-md-8 extension-login-btn" [disabled]="connecting" (click)="loginWithExtension()">
+                                    <img src="assets/img/iep-browser-wallet.png" alt="" class="ext-icon">
+                                    <span class="ext-title">{{ 'login.extension_btn' | translate }}</span>
                                 </button>
-                                <p class="note text-center mt-2">{{ "login.extension_note" | translate }}</p>
+                                <p class="extension-login-note col-md-8"><i class="fa fa-lock" aria-hidden="true"></i> {{ 'login.extension_note' | translate }}</p>
                             </div>
                             <p class="note text-center mt-4 mb-4" [innerHTML]="'welcome.welcome-note' | translate"></p>
                             <p class="sign-up text-center mb-0">
