@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- Generate Signature works when signed in through the IEP Browser Wallet: the token is signed in the extension after the user approves it there.
+
 ### Changed
 - Login and welcome pages: "Login with passphrase" and "Login with extension" are two buttons of the same size; the extension button carries the IEP Browser Wallet icon and a readable note below it.
 

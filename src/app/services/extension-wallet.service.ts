@@ -76,6 +76,12 @@ export class ExtensionWalletService {
     return r.transactionBytes;
   }
 
+  /** A token as "Generate Signature" makes it, signed in the extension after the user approves it there. */
+  async signMessage(message: string): Promise<string> {
+    const r = await this.call<{ token: string }>('iep_signMessage', { message });
+    return r.token;
+  }
+
   /** Logs out when the extension disconnects the site, switches account or network. */
   watch(account: string, logout: () => void): void {
     const p = this.provider;

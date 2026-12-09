@@ -1680,6 +1680,7 @@
             "additional-services-desc": "Ustaw lub usuń informacje o koncie to 1 <small> XIN </ small> w tym 32 znaki, 2 <small> XIN </ small> dodatkowa opłata za każde kolejne 32 znaki. Dzierżawa salda to 1 <small> XIN </ small>. Kontrola konta to 1 <small> XIN </ small>. Transakcje specjalne, takie jak odroczone lub tajne transakcje, to 2 <small> XIN </ small>."
         },
         "generate-signature": {
+            "generate-in-extension-btn": "Podpisz w rozszerzeniu IEP Browser Wallet",
             "signature-input-popover": "Tekst, który chcesz podpisać za pomocą swojego klucza. Może być dowolnym tekstem (UTF8). To narzędzie może być używane do weryfikacji posiadacza konta na określonym koncie, a także do budowania dodatkowych modeli uwierzytelniania.",
             "signature-input-placeholder": "Wpisz tekst, dla którego chcesz wygenerować token.",
             "generate-btn": "Generuj",
