@@ -1625,3 +1625,62 @@ i.datatable-icon-skip:before {
   background: $primary !important;
   color: white !important;
 }
+
+.extension-login-btn {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 auto;
+  padding: 0 18px;
+  border-radius: 50px;
+  border: 2px solid transparent;
+  background: linear-gradient(#1b1b24, #1b1b24) padding-box, linear-gradient(100deg, #e72d45, #f3931b) border-box;
+  color: #fff !important;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(231, 45, 69, 0.22);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  &:hover:not(:disabled), &:focus-visible {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba(243, 147, 27, 0.35);
+  }
+  &:disabled { opacity: 0.6; }
+  .ext-icon { width: 22px; height: 22px; border-radius: 6px; flex-shrink: 0; }
+  .ext-title { overflow: hidden; text-overflow: ellipsis; }
+  .ext-arrow {
+    font-size: 14px;
+    background: linear-gradient(100deg, #e72d45, #f3931b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+.extension-login-note {
+  max-width: 340px;
+  margin: 8px auto 0;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+  color: #3f3f4a;
+  .fa-lock { color: #f3931b; margin-right: 3px; }
+}
+
+/* passphrase and extension login: same size, one line */
+.enter-btn, .extension-login-btn {
+  width: 340px !important;
+  max-width: 100%;
+  height: 48px;
+  line-height: 1.2 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

@@ -1,7 +1,7 @@
 {
     "welcome": {
         "title": "Witaj w Infinity Economics",
-        "redirect_login_btn": "Moje konto",
+        "redirect_login_btn": "Zaloguj frazą",
         "redirect_signup_btn": "Rejestracja",
         "no_account": "Nie masz konta",
         "language-label": "Language",
@@ -33,13 +33,13 @@
     },
     "login": {
         "title": "Wprowadź swoją sekretną frazę",
-        "login_btn": "Zaloguj się",
+        "login_btn": "Zaloguj frazą",
         "passphrase_placeholder": "Minimum 35 znaków lub 15 słów",
         "error_passphrase_required": "Sekretna fraza jest wymagana",
         "note": "<span> Uwaga: </ span> Każda transakcja zostanie podpisana lokalnie i przesłana do losowego węzła bez ujawnienia hasła do portfela lub kluczy prywatnych.",
         "or": "lub",
-        "extension_btn": "Zaloguj się rozszerzeniem IEP Wallet",
-        "extension_note": "Klucze pozostają w rozszerzeniu przeglądarki; każdą transakcję potwierdzasz tam."
+        "extension_btn": "Zaloguj rozszerzeniem",
+        "extension_note": "Z rozszerzeniem IEP Browser Wallet Twoje klucze zostają w przeglądarce; każdy krok potwierdzasz tam."
     },
     "dashboard": {
         "title": "Pulpit",
@@ -1680,6 +1680,7 @@
             "additional-services-desc": "Ustaw lub usuń informacje o koncie to 1 <small> XIN </ small> w tym 32 znaki, 2 <small> XIN </ small> dodatkowa opłata za każde kolejne 32 znaki. Dzierżawa salda to 1 <small> XIN </ small>. Kontrola konta to 1 <small> XIN </ small>. Transakcje specjalne, takie jak odroczone lub tajne transakcje, to 2 <small> XIN </ small>."
         },
         "generate-signature": {
+            "generate-in-extension-btn": "Podpisz w rozszerzeniu IEP Browser Wallet",
             "signature-input-popover": "Tekst, który chcesz podpisać za pomocą swojego klucza. Może być dowolnym tekstem (UTF8). To narzędzie może być używane do weryfikacji posiadacza konta na określonym koncie, a także do budowania dodatkowych modeli uwierzytelniania.",
             "signature-input-placeholder": "Wpisz tekst, dla którego chcesz wygenerować token.",
             "generate-btn": "Generuj",

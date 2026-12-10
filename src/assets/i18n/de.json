@@ -1,7 +1,7 @@
 {
   "welcome": {
     "title": "Welcome to Infinity Economics",
-    "redirect_login_btn": "My Account",
+    "redirect_login_btn": "Mit Passphrase anmelden",
     "redirect_signup_btn": "Sign Up",
     "no_account": "Don't have an Account",
     "error_passphrase_invalid": "Passphrase is invalid. It must be at least 35 characters or 15 words long"
@@ -29,13 +29,13 @@
   },
   "login": {
     "title": "Please enter your Passphrase",
-    "login_btn": "Sign In",
+    "login_btn": "Mit Passphrase anmelden",
     "passphrase_placeholder": "Minimum 35 characters or 15 words",
     "error_passphrase_required": "Passphrase is required.",
     "note": "<span>Note:</span> Every transaction will get signed locally and transmitted to a random node without revealing your wallet passphrase or private keys.",
     "or": "oder",
-    "extension_btn": "Mit der IEP-Wallet-Erweiterung anmelden",
-    "extension_note": "Ihre Schlüssel bleiben in der Browser-Erweiterung; jede Transaktion wird dort bestätigt."
+    "extension_btn": "Mit Erweiterung anmelden",
+    "extension_note": "Mit der Erweiterung IEP Browser Wallet bleiben Ihre Schlüssel im Browser; jeden Schritt bestätigen Sie dort."
   },
   "dashboard": {
     "title": "Dashboard",
@@ -1500,6 +1500,7 @@
       "additional-services-desc": "Set or delete account info is 1<small> XIN </small> including 32 chars, with 2 <small> XIN </small> additional fee for each 32 chars. Balance leasing is 1 <small> XIN </small>. Account control is 1 <small> XIN </small>. Special transactions like deferred or secret transactions are 2 <small> XIN </small>."
     },
     "generate-signature": {
+      "generate-in-extension-btn": "In der IEP Browser Wallet signieren",
       "signature-input-popover": "The text you like to sign with your key. Can be any text (UTF8). This tool can be used to verify account holder on a specific account and also a building block for additional authentication models.",
       "signature-input-placeholder": "Type in the text you like to generate a token for.",
       "generate-btn": "Generate",

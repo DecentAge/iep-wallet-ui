@@ -24,7 +24,7 @@
                                                 class="form-control" placeholder="{{'tool-pages.generate-signature.signature-input-placeholder'| translate}}">
                                             <div class="mt-2">
                                                 <span class="btn btn-gradient" (click)="generateToken()">
-                                                    {{'tool-pages.generate-signature.generate-btn'| translate}}
+                                                    {{(viaExtension ? 'tool-pages.generate-signature.generate-in-extension-btn' : 'tool-pages.generate-signature.generate-btn') | translate}}
                                                 </span>
                                             </div>
                                         </div>
