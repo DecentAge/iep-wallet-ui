@@ -56,6 +56,7 @@ async function setupExtension(ctx: BrowserContext, extensionId: string): Promise
     const n = Number((await input.getAttribute('placeholder'))!.replace('Word #', ''));
     await input.fill(words[n - 1]);
   }
+  await p.getByLabel(/I accept the/).check();
   await p.getByRole('button', { name: 'Create wallet' }).click();
   await p.locator('[data-address]').waitFor();
   await p.getByRole('button', { name: 'Advanced' }).click();
