@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.4.8] - 2027-01-01
+### Changed
+- Logging out now disconnects the IEP Browser Wallet.
+
 ## [0.4.7] - 2026-12-09
 ### Added
 - Generate Signature works when signed in through the IEP Browser Wallet: the token is signed in the extension after the user approves it there.
