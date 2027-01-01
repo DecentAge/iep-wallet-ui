@@ -56,6 +56,7 @@ async function setupExtension(ctx: BrowserContext, extensionId: string): Promise
     const n = Number((await input.getAttribute('placeholder'))!.replace('Word #', ''));
     await input.fill(words[n - 1]);
   }
+  await p.getByLabel(/I accept the/).check();
   await p.getByRole('button', { name: 'Create wallet' }).click();
   await p.locator('[data-address]').waitFor();
   await p.getByRole('button', { name: 'Advanced' }).click();
@@ -198,6 +199,21 @@ test('disconnecting the site in the extension logs the wallet out', async ({ ctx
   await page.bringToFront();
   await expect(page).toHaveURL(/#\/(wallet\/)?welcome\b/, { timeout: DEFAULT_TIMEOUT_MS });
   expect(await page.evaluate(() => sessionStorage.getItem('account_details'))).toBeNull();
+});
+
+test('logging out disconnects the site: the next login asks for the account again', async ({ ctx, extensionId }) => {
+  const popup = await setupExtension(ctx, extensionId);
+  const page = await ctx.newPage();
+  await loginWithExtension(ctx, page);
+  await page.locator('a:has(i.icon-logout)').first().click();
+  await page.locator('.swal2-confirm').first().click();
+  await page.waitForURL(/#\/(wallet\/)?welcome\b/, { timeout: DEFAULT_TIMEOUT_MS });
+  await popup.bringToFront();
+  await popup.getByRole('button', { name: 'Advanced' }).click();
+  await popup.getByText('Connected sites').click();
+  await expect(popup.locator('.connected-sites li', { hasText: SITE })).toHaveCount(0);
+  await page.bringToFront();
+  await loginWithExtension(ctx, page);
 });
 
 test('generate signature through the extension: an ieedge login challenge, confirmed explicitly, gives a token the node accepts', async ({ ctx, extensionId }) => {
